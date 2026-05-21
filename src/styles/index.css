@@ -3433,3 +3433,516 @@ body.light-mode .gh-preview {
   .faq-question { font-size: 14px; padding: 16px; }
   .faq-answer { padding: 0 16px 16px; padding-top: 12px; }
 }
+
+/* =======================================================
+   UI/UX IMPROVEMENTS (HERO GRID & EDIT/PREVIEW PANELS)
+   ======================================================= */
+
+/* --- Task 1: Hero Section Layout & Balance --- */
+.hero-grid {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 4% 80px 4% !important;
+  z-index: 10;
+  min-height: calc(100vh - 128px);
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  position: relative;
+  z-index: 10;
+}
+
+/* Soft radial gradient glow behind text */
+.hero-left::before {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: 20%;
+  transform: translate(-50%, -50%);
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(56, 189, 248, 0.08) 40%, transparent 70%);
+  filter: blur(50px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+body.light-mode .hero-left::before {
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(56, 189, 248, 0.04) 40%, transparent 70%);
+}
+
+.hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  height: 450px;
+  width: 100%;
+  z-index: 5;
+}
+
+.hero-illustrations {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Reduce hero-title size and override text-align */
+.hero-wrapper .hero-title {
+  font-size: clamp(2.5rem, 5.5vw, 5.2rem) !important;
+  line-height: 1.05 !important;
+  text-align: left !important;
+  margin-top: 0 !important;
+  margin-bottom: 20px !important;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 32px;
+  max-width: 520px;
+  text-align: left;
+}
+
+body.light-mode .hero-subtitle {
+  color: #4b5563;
+}
+
+/* CTA button area styling */
+.hero-cta-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.hero-cta-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  padding: 18px 42px !important; /* improved spacing/padding */
+  font-size: 13px !important;
+  letter-spacing: 0.12em !important;
+  box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25) !important;
+  left: auto !important;
+  transform: none !important;
+}
+
+.hero-cta-btn:hover {
+  transform: translateY(-3px) scale(1.02) !important;
+  box-shadow: 0 12px 30px rgba(99, 102, 241, 0.4) !important;
+}
+
+.hero-secondary-link {
+  color: var(--muted2);
+  font-size: 14px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.hero-secondary-link:hover {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+body.light-mode .hero-secondary-link {
+  color: #4b5563;
+}
+
+body.light-mode .hero-secondary-link:hover {
+  color: var(--accent);
+}
+
+/* Scope decorative elements to hero-right container */
+.hero-illustrations .css-asterisk {
+  position: absolute !important;
+  top: 10% !important;
+  right: 15% !important;
+  left: auto !important;
+  margin: 0 !important;
+}
+
+.hero-illustrations .css-pills {
+  position: absolute !important;
+  bottom: 10% !important;
+  right: 35% !important;
+  left: auto !important;
+  margin: 0 !important;
+}
+
+/* Responsive adjustments for Hero section */
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+    padding-top: 40px !important;
+  }
+
+  .hero-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-wrapper .hero-title {
+    text-align: center !important;
+  }
+
+  .hero-subtitle {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-cta-group {
+    align-items: center;
+  }
+
+  .hero-right {
+    height: 320px;
+  }
+
+  .hero-illustrations .css-asterisk {
+    top: 5% !important;
+    right: 25% !important;
+    transform: scale(0.7) !important;
+  }
+
+  .hero-illustrations .css-pills {
+    bottom: 5% !important;
+    right: 35% !important;
+    transform: scale(0.7) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-right {
+    display: none !important;
+  }
+  .hero-wrapper .hero-title {
+    font-size: clamp(2rem, 10vw, 3.5rem) !important;
+  }
+}
+
+
+/* --- Task 2: Expandable/Collapsible Panels & Focus Mode --- */
+
+/* Width and Flex Transitions */
+.editor,
+.preview {
+  transition: flex-basis 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              opacity 0.25s ease,
+              min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Panel Header */
+.editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  height: 52px;
+  box-sizing: border-box;
+}
+
+.editor-header-title {
+  font-size: 13px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.5px;
+}
+
+.preview-header {
+  height: 52px !important;
+  box-sizing: border-box;
+}
+
+/* Panel Toggle Button */
+.panel-toggle-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.panel-toggle-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--surface3);
+  transform: scale(1.05);
+}
+
+.panel-toggle-btn:active {
+  transform: scale(0.95);
+}
+
+/* Collapsed Panel Styles */
+.editor.collapsed,
+.preview.collapsed {
+  flex: 0 0 45px !important;
+  width: 45px !important;
+  min-width: 45px !important;
+  max-width: 45px !important;
+  overflow: hidden !important;
+  background: var(--surface) !important;
+  cursor: pointer;
+}
+
+.editor.collapsed:hover,
+.preview.collapsed:hover {
+  background: var(--surface2) !important;
+}
+
+/* Hide content when collapsed */
+.editor.collapsed .editor-header,
+.editor.collapsed .editor-inner,
+.editor.collapsed .es-header,
+.editor.collapsed .es-body,
+.editor.collapsed .editor-section {
+  display: none !important;
+}
+
+.preview.collapsed .preview-header,
+.preview.collapsed .quality-panel,
+.preview.collapsed .preview-body,
+.preview.collapsed .back-to-top-btn {
+  display: none !important;
+}
+
+/* Collapsed Vertical Title & Button */
+.collapsed-placeholder {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+  height: 100%;
+  width: 100%;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.editor.collapsed .collapsed-placeholder,
+.preview.collapsed .collapsed-placeholder {
+  display: flex;
+}
+
+.collapsed-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.collapsed-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  transition: transform 0.2s ease;
+}
+
+.collapsed-btn:hover {
+  color: var(--accent2);
+  transform: scale(1.1);
+}
+
+/* Expanded Panel Styles */
+.editor.expanded {
+  flex: 1 0 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.preview.expanded {
+  flex: 1 0 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  border-left: none !important;
+}
+
+/* Panel Divider / Gutter */
+.panel-divider {
+  width: 1px;
+  background: var(--border);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.panel-divider-line {
+  width: 4px;
+  height: 50px;
+  background: var(--border2);
+  border-radius: 4px;
+  opacity: 0.5;
+  transition: all 0.2s ease;
+}
+
+.panel-divider:hover .panel-divider-line {
+  background: var(--accent);
+  opacity: 1;
+  transform: scaleX(1.5);
+}
+
+/* Focus/Fullscreen Mode */
+.focus-mode-wrapper .site-nav {
+  display: none !important;
+}
+
+.focus-mode .sidebar {
+  display: none !important;
+}
+
+/* Active buttons styling in focus mode */
+.focus-btn.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent2)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3) !important;
+}
+
+/* Responsive improvements for workspace panels */
+.mobile-tab-switcher {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-tab-switcher {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 16px;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    z-index: 25;
+  }
+
+  .mobile-tab-btn {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border2);
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .mobile-tab-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+  }
+
+  /* Hide/show panels according to active mobile view */
+  .mobile-view-edit .preview {
+    display: none !important;
+  }
+
+  .mobile-view-preview .editor {
+    display: none !important;
+  }
+
+  .mobile-view-preview .sidebar {
+    display: none !important;
+  }
+
+  /* Reset collapse sizes on mobile/tablet */
+  .editor.collapsed,
+  .preview.collapsed {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .collapsed-placeholder {
+    display: none !important;
+  }
+
+  .editor.collapsed .editor-header,
+  .editor.collapsed .editor-inner,
+  .editor.collapsed .editor-section,
+  .preview.collapsed .preview-header,
+  .preview.collapsed .quality-panel,
+  .preview.collapsed .preview-body {
+    display: flex !important;
+  }
+
+  .panel-toggle-btn {
+    display: none !important;
+  }
+}
+
+/* Draggable panel splitter classes */
+.panel-divider {
+  cursor: col-resize !important;
+}
+
+.panel-divider.is-dragging {
+  background: var(--accent) !important;
+  width: 4px !important;
+}
+
+.panel-divider.is-dragging .panel-divider-line {
+  background: var(--accent) !important;
+  opacity: 1 !important;
+  transform: scaleY(1.2) !important;
+}
+
+.main.is-dragging {
+  user-select: none !important;
+}
+
+/* Disable transitions during active drag for lag-free rendering */
+.main.is-dragging .editor,
+.main.is-dragging .preview {
+  transition: none !important;
+}

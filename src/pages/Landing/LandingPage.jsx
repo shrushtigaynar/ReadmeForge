@@ -43,20 +43,26 @@ export default function LandingPage() {
       <Navbar />
 
       <div className="hero-wrapper" style={{ paddingTop: 64 }}>
-        <main className="hero-content">
-          <h1 className="hero-title">GitHub<br />Readme.Md<br />maker</h1>
+        <main className="hero-content hero-grid">
+          <div className="hero-left">
+            <h1 className="hero-title">GitHub<br />Readme.Md<br />maker</h1>
+            <p className="hero-subtitle">Generate beautiful, structured README files in minutes.</p>
+            <div className="hero-cta-group">
+              <Link to="/readme-maker" className="scroll-btn hero-cta-btn">Start Building →</Link>
+              <Link to="/how-to-use" className="hero-secondary-link">See how it works →</Link>
+            </div>
+          </div>
+          <div className="hero-right">
+            <div className="hero-illustrations">
+              <div className="css-asterisk">
+                <div className="ast-arm" /><div className="ast-arm" /><div className="ast-arm" />
+              </div>
+              <div className="css-pills">
+                <div className="css-pill" /><div className="css-pill" /><div className="css-pill" />
+              </div>
+            </div>
+          </div>
         </main>
-
-        <div className="css-asterisk">
-          <div className="ast-arm" /><div className="ast-arm" /><div className="ast-arm" />
-        </div>
-        <div className="css-pills">
-          <div className="css-pill" /><div className="css-pill" /><div className="css-pill" />
-        </div>
-
-        <div className="scroll-action">
-          <Link to="/readme-maker" className="scroll-btn">Start Building →</Link>
-        </div>
       </div>
 
       <section className="landing-stats">

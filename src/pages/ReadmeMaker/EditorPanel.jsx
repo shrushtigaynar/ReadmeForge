@@ -34,6 +34,8 @@ export default function EditorPanel({
   selectedTechs, toggleTech,
   selectedBadges, toggleBadge,
   screenshots, addScreenshots, removeScreenshot,
+  editorState, onToggleExpand,
+  style,
 }) {
   const fileInputRef = useRef(null);
   const dropZoneRef = useRef(null);
@@ -58,7 +60,38 @@ export default function EditorPanel({
   }
 
   return (
-    <div className="editor">
+    <div className={`editor ${editorState === 'expanded' ? 'expanded' : editorState === 'collapsed' ? 'collapsed' : ''}`} style={style}>
+      {/* Collapsed Placeholder */}
+      <div className="collapsed-placeholder" onClick={onToggleExpand}>
+        <button className="collapsed-btn" title="Expand Editor">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+        <div className="collapsed-title">✏️ Form Editor</div>
+      </div>
+
+      <div className="editor-header">
+        <div className="editor-header-title">
+          <span style={{ marginRight: 8 }}>✏️</span> Form Editor
+        </div>
+        <button
+          className="panel-toggle-btn"
+          onClick={onToggleExpand}
+          title={editorState === 'expanded' ? "Restore Panel" : "Expand Panel"}
+        >
+          {editorState === 'expanded' ? (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          ) : (
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          )}
+        </button>
+      </div>
+
       <div className="editor-inner" id="editorInner">
 
         <EditorSection num={1} title="Project Title & Badges" hidden={!sectionState.title}>
